@@ -1,0 +1,40 @@
+{
+  "name": "kards-desktop",
+  "version": "0.1.0",
+  "description": "KARDS Mini personal WWII card game (Electron desktop)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.kards.mini",
+    "productName": "KARDS Mini",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "src/**/*",
+      "!src/*.js",
+      "src/game.js",
+      "src/nations.js",
+      "src/art.js",
+      "src/profile.js",
+    "src/audio.js",
+      "src/ui-meta.js",
+      "src/preload.js",
+      "src/index.html",
+      "!tools/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    }
+  }
+}
