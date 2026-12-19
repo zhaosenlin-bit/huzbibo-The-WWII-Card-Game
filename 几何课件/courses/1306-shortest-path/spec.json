@@ -1,0 +1,204 @@
+{
+  "course": {
+    "id": "loc-1306",
+    "code": "L8-17",
+    "title": "最短路径（将军饮马）",
+    "subtitle": "渡口只能选在河岸上，怎么走才最近",
+    "fullTitle": "八年级数学｜L8-17 最短路径（将军饮马） · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "最短路径问题",
+    "topics": [
+      "将军饮马",
+      "对称点",
+      "两点之间线段最短",
+      "三角形三边关系",
+      "垂直平分线的性质"
+    ],
+    "note": "拖<b>「折角」</b>把写着 C 的那张纸片沿河岸翻过去——折叠不改变长度，所以 PC = PC′，原来那条折线 AP+PC 就变成了 AP+PC′。再把 P 拖到 A、P、C′ 共线的地方，折线被<b>拉直</b>，那才是最短。",
+    "strip": {
+      "title": "将军饮马",
+      "note": "作对称点，把折线拉直",
+      "eq": "AP + PC = AP + PC′ ≥ AC′"
+    },
+    "params": [
+      {
+        "id": "variant",
+        "label": "情形",
+        "type": "select",
+        "default": "same",
+        "options": [
+          {
+            "value": "same",
+            "label": "A、C 在同一岸（要作对称点）"
+          },
+          {
+            "value": "opp",
+            "label": "A、C 在河的两岸（直接连线）"
+          }
+        ]
+      },
+      {
+        "id": "fold",
+        "label": "折角（把写着 C 的纸片沿河岸翻过去）",
+        "type": "range",
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "default": 0,
+        "unit": "°",
+        "showIf": { "variant": ["same"] }
+      },
+      {
+        "id": "p",
+        "label": "渡口 P 的位置",
+        "type": "range",
+        "min": -4.5,
+        "max": 4.5,
+        "step": 0.05,
+        "default": -1.6
+      }
+    ],
+    "proofIntro": "最短路径的关键一步：<b>把折线变成直线</b>。",
+    "tasks": [
+      {
+        "prompt": "在「将军饮马」问题中，<b>A、C 都在河的同一岸</b>，求渡口 P（在岸上）使 AP + PC 最小，正确做法是？",
+        "options": [
+          "直接连接 AC",
+          "作 A 关于河岸的对称点 A′，连接 AC",
+          "作 C 关于河岸的对称点 C′，连接 AC′",
+          "分别作 A、C 到河岸的垂线"
+        ],
+        "answer": 2,
+        "explain": "作 <b>C 的对称点 C′</b>，连 <b>AC′</b>。<br>因为渡口 P 被河岸限制在 l 上，直线 AC 根本不经过岸上的 P，所以「直接连 AC」是<b>错的</b>（那是两点之间线段最短，用不上）。<br>作对称点之后，AP + PC = AP + PC′，折线被拉成直线，此时就可以用「两点之间线段最短」了。<br>（作 A 的对称点 A′ 再连 A′C 也对，两种做法得到的是同一条直线。）"
+      },
+      {
+        "prompt": "作点 C′ 是点 C 关于河岸 l 的对称点，那么对河岸上任意一点 P，有？",
+        "options": [
+          "PC = PC′",
+          "PC > PC′",
+          "PC < PC′",
+          "无法确定"
+        ],
+        "answer": 0,
+        "explain": "<b>PC = PC′。</b>因为 l 就是 CC′ 的<b>垂直平分线</b>，而<b>垂直平分线上的点到线段两端距离相等</b>。<br>这条性质反过来还能帮你作图：只要找一条线段的中点，再作它的垂直平分线就出来了。<br>有了 PC = PC′，才能把 AP + PC 换成 AP + PC′。"
+      },
+      {
+        "prompt": "当 A、P、C′ 三点共线时，AP + PC 的最小值等于？",
+        "options": [
+          "AC",
+          "AP + PC′（无法再确定）",
+          "2AC′",
+          "AC′"
+        ],
+        "answer": 3,
+        "explain": "<b>AC′。</b>因为在 △APC′ 中，<b>AP + PC′ &gt; AC′</b>（三角形任意两边之和大于第三边），而 AP + PC = AP + PC′，所以 AP + PC &gt; AC′；<br>当 A、P、C′ 共线时，AP + PC′ 正好就是 AC′，取到等号。<br>所以最小值 = <b>AC′</b>，注意<b>不是 AC</b>——渡口必须在岸上，A 到 C 的直线过不到河岸去。"
+      },
+      {
+        "prompt": "如果 A 和 C 恰好在河的两岸，那么最短路径的求法是？",
+        "options": [
+          "还是要作 C 的对称点 C′",
+          "直接连接 AC，交点就是渡口",
+          "作 A、C 到河岸的垂线段之和",
+          "无法确定"
+        ],
+        "answer": 1,
+        "explain": "<b>直接连接 AC</b> 就行。<br>因为 A、C 在两岸，直线 AC 必然与河岸交于一点，这个交点就是渡口 P₀，此时 AP + PC 就等于 AC 本身。<br>依据是<b>三角形任意两边之和大于第三边</b>：对任何渡口 P 都有 AP + PC ≥ AC，等号在 A、P、C 共线时成立。<br>岸上任意别的地方渡河，都会<b>多走冤枉路</b>。"
+      },
+      {
+        "type": "input",
+        "prompt": "在「A、C 在同一岸」的情形里，最短路径 AP + PC 的最小值是多少？",
+        "placeholder": "填最小值",
+        "accept": 5,
+        "hint": "作 C 关于河岸的对称点 C′，最小值 = AC′。",
+        "explain": "<b>5。</b>作 C 关于河岸的对称点 C′，则 AP + PC = AP + PC′ ≥ <b>AC′</b>。<br>本课舞台里 A = (−2, 3)、C = (1, 1)，所以 C′ = (1, −1)，AC′ = √(3² + 4²) = <b>5</b>。<br>当 A、P、C′ 三点共线时取到等号——那就是最短路径。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "将军饮马：把折线拉成直线",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "legend": {
+        "title": "图例",
+        "entries": {
+          "focal": {
+            "label": "关键一步"
+          },
+          "muted": {
+            "label": "结论"
+          }
+        }
+      },
+      "nodes": [
+        {
+          "id": "model",
+          "label": "河岸是直线 l\n渡口 P 必在 l 上",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "fold",
+          "label": "AP + PC 是折线\n绕远就变长",
+          "row": 1,
+          "col": 1,
+          "kind": "focal"
+        },
+        {
+          "id": "mirror",
+          "label": "作 C 的对称点 C′\nPC = PC′",
+          "row": 2,
+          "col": 1,
+          "kind": "focal"
+        },
+        {
+          "id": "straight",
+          "label": "AP + PC′ 拉成直线\n直线最短",
+          "row": 3,
+          "col": 1,
+          "kind": "muted"
+        },
+        {
+          "id": "equal",
+          "label": "A、P、C′ 共线\n取等号",
+          "row": 4,
+          "col": 1,
+          "kind": "muted"
+        },
+        {
+          "id": "ans",
+          "label": "最小值 = AC′\nP₀ = AC′ ∩ l",
+          "row": 5,
+          "col": 1,
+          "kind": "muted"
+        }
+      ],
+      "edges": [
+        [
+          "model",
+          "fold"
+        ],
+        [
+          "fold",
+          "mirror"
+        ],
+        [
+          "mirror",
+          "straight"
+        ],
+        [
+          "straight",
+          "equal"
+        ],
+        [
+          "equal",
+          "ans"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ headless: true, args: ['--use-angle=default'] });
+const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
+const errs = [];
+p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:4180/dist/afe-1204.html', { waitUntil: 'load' });
+await p.waitForTimeout(1500);
+console.log('错误:', errs.length ? errs : '无');
+console.log('教具图 SVG:', await p.evaluate(() => document.querySelector('#figureBox svg') ? '有' : '没有'));
+console.log('图里元素数:', await p.evaluate(() => document.querySelectorAll('#figureBox svg *').length));
+await p.screenshot({ path: 'D:/my_know/游戏/逆反项目/out/geo-figure.png' });
+await b.close();

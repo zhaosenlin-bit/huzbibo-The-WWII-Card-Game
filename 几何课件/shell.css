@@ -1,0 +1,212 @@
+/* ============================================================
+   八年级几何课件 · 外壳样式 v2
+   设计令牌沿用精品课(1123/1124/1125),保证新旧课件视觉同源。
+   ============================================================ */
+:root{
+  --ink:#243047; --muted:#6D7F96;
+  --primary:#355C8A; --primary-hover:#294A72; --primary-soft:#E8EFF7; --primary-mid:#B7CBE2;
+  --line:#D8E1EA; --page:#F4F1EB; --cream:#FFFCF7; --stage:#F8F6F1;
+  --copper:#A67C4C; --copper-soft:#F3E9DB;
+  --error:#A85D4D; --pen:#C6372D;
+  --shadow:0 18px 44px rgba(42,58,84,.08);
+  --alpha:.88;
+  --r-lg:24px; --r-md:12px; --r-sm:8px;
+  --rail:64px; --panel:344px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}   /* 少了这条，hidden 会被下面的 display:grid 覆盖 */
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  background:radial-gradient(ellipse at 12% 0,#fffef8,transparent 58%),
+             radial-gradient(ellipse at 88% 10%,#eef4fa 0,transparent 34%),
+             linear-gradient(180deg,#f6f3ee 0,#f2efe9 100%);
+  font:15px/1.65 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',system-ui,sans-serif;
+  overflow:hidden;
+}
+button,input,select{font:inherit;color:inherit}
+button{
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,#fffefb 0,#f8f4ed 100%);
+  min-height:44px; padding:8px 12px; cursor:pointer; border-radius:var(--r-md);
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  transition:background .16s, transform .16s, box-shadow .16s;
+  box-shadow:0 3px 10px rgba(58,77,103,.04);
+}
+button:hover:not(:disabled){border-color:#9eb3c8; background:linear-gradient(180deg,#fff 0,#eef3f8 100%); box-shadow:0 6px 18px rgba(53,92,138,.08)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a9c9df;outline-offset:3px}
+button.primary{background:linear-gradient(180deg,#456c9d 0,#31557f 100%);color:#fff;border-color:#355c8a;box-shadow:0 8px 20px rgba(53,92,138,.18)}
+button.copper{background:var(--copper-soft);color:#936a46;border-color:#ddcbb5}
+button.pen{color:#b2372f;border-color:#dfb3a9;background:#fff5ee}
+/* hover 规则的选择器比 .primary 特异性高，会把主按钮洗成白色——所以变体要各自再写一条 */
+button.primary:hover:not(:disabled){background:linear-gradient(180deg,#4b73a5 0,#294a72 100%);color:#fff;border-color:#355c8a}
+button.copper:hover:not(:disabled){background:#f7ecdc;color:#8a6238;border-color:#cdbba3}
+button.pen:hover:not(:disabled){background:#fff1e8;color:#a8332b;border-color:#d8a79c}
+button.active,button[aria-pressed=true]{background:#dfedf6;border-color:#a4bfd1;color:#335f7d}
+input[type=range]{accent-color:var(--primary);width:100%;min-width:0;height:26px}
+input[type=number],input[type=text],select{
+  border:1px solid #d2dfe8;background:#fffef9;border-radius:10px;padding:8px 10px;width:100%;min-width:0;font-size:14px}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px;font-weight:600} h3{font-size:16px;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.tiny{font-size:12px} .micro{font-size:12px;line-height:1.85;color:var(--muted)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:9px;letter-spacing:.15em;color:#8b9ba6}
+.formula{font-family:Georgia,'Times New Roman','Noto Serif CJK SC',serif}
+.mono{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid #dce7ee;padding:4px 9px;border-radius:var(--r-sm);background:#edf4f8;color:#67869b;font-size:12px}
+.tag.copper{background:var(--copper-soft);color:#9b764f;border-color:#e4d7c3}
+.tag i{height:5px;width:5px;border-radius:50%;background:currentColor}
+.tag.err{background:#fbeeea;color:var(--error);border-color:#e8c9c0}
+
+/* ---------- 布局 ---------- */
+#app{display:grid;grid-template-rows:auto 1fr;height:100dvh;min-height:0}
+#topbar{
+  display:flex;align-items:center;gap:12px;padding:10px 16px;
+  border-bottom:1px solid var(--line);background:rgba(255,252,247,.86);backdrop-filter:blur(8px)}
+#topbar .brand{font-size:16px;font-weight:600;letter-spacing:.02em}
+#topbar .sub{font-size:12px;color:var(--muted)}
+#topbar .spacer{flex:1}
+
+#main{display:grid;grid-template-columns:var(--rail) 1fr var(--rail);min-height:0;position:relative}
+#stageCol{display:grid;grid-template-rows:1fr auto;min-width:0;min-height:0;padding:14px 14px 0;gap:10px}
+/* 右侧面板展开时，把舞台收窄，别让面板压住图形 */
+#main.panelOpen #stageCol{padding-right:calc(var(--panel) + 16px)}
+
+#stage{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:0;
+  background:linear-gradient(180deg,#fdfcf9 0,#f6f3ec 100%);
+  border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow)}
+#canvasWrap{position:absolute;inset:0}
+#canvasWrap canvas{display:block;width:100%;height:100%}
+#inkLayer{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+#inkLayer.hidden{display:none}
+#canvasError{
+  position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;
+  background:rgba(248,246,241,.96);color:var(--error);font-size:14px}
+
+.scenePill{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;
+  background:rgba(255,252,247,.9);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sceneMode{position:absolute;top:12px;right:12px;font-size:12px;color:#8b9ba6;letter-spacing:.06em}
+.sceneHint{position:absolute;left:12px;bottom:12px;max-width:46%;font-size:12.5px;color:var(--muted);
+  background:rgba(255,252,247,.82);border:1px solid var(--line);border-radius:var(--r-md);padding:6px 10px}
+.sceneStats{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.sceneStats .readout{background:rgba(255,252,247,.92);border:1px solid var(--line);border-radius:var(--r-md);padding:5px 10px;text-align:right;min-width:78px}
+.sceneStats label{display:block;font-size:10px;letter-spacing:.08em;color:#8b9ba6}
+.sceneStats b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.sceneStats .readout.copper b{color:var(--copper)}
+
+/* 工具栏 */
+.rail{
+  display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;
+  background:linear-gradient(180deg,rgba(255,252,247,.9),rgba(250,247,241,.9));
+  border-right:1px solid var(--line);z-index:3}
+.rail.right{border-right:none;border-left:1px solid var(--line)}
+.rail button{width:48px;min-height:48px;padding:6px 2px;flex-direction:column;gap:3px;font-size:10px;border-radius:14px;line-height:1.2}
+.rail button svg{width:18px;height:18px;flex:none}
+.rail .divider{height:1px;width:30px;background:var(--line);margin:4px 0}
+.rail .push{margin-top:auto}
+.rail button.optional{opacity:.62}
+.rail button.optional:hover{opacity:1}
+
+/* 底栏 */
+#stageBar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 2px}
+#presetbar{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px}
+#presetbar button{font-size:12.5px;min-height:34px;padding:4px 12px;border-radius:999px}
+
+/* 右侧面板 */
+#panelHome{
+  position:absolute;top:0;right:var(--rail);bottom:0;width:var(--panel);
+  background:linear-gradient(180deg,rgba(255,252,247,.97),rgba(255,251,244,.96));
+  border-left:1px solid var(--line);display:flex;flex-direction:column;
+  transform:translateX(0);transition:transform .22s ease;z-index:4}
+#panelHome.closed{transform:translateX(calc(100% + var(--rail)))}
+#sideNav{display:flex;gap:4px;padding:10px;border-bottom:1px solid var(--line)}
+#sideNav button{flex:1;min-height:36px;padding:4px;font-size:13px;border-radius:10px}
+.sidePanel{display:none;padding:14px;overflow:auto;flex:1;min-height:0}
+.sidePanel.on{display:block}
+.sideHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.panelClose{width:32px;min-height:32px;padding:0;border-radius:9px;font-size:16px}
+.readgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.readout{border:1px solid var(--line);border-radius:var(--r-md);padding:7px 10px;background:#fffef9}
+.readout label{display:block;font-size:10px;letter-spacing:.08em;color:#8b9ba6}
+.readout b{font-size:16px;font-variant-numeric:tabular-nums}
+.readout.copper{background:var(--copper-soft);border-color:#e4d7c3}
+.readout.copper b{color:var(--copper)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .wide{width:100%}
+.actions button{flex:1}
+
+/* 推理链 */
+.proofStep{border-left:3px solid var(--primary-mid);padding:8px 0 8px 12px;margin:0 0 10px}
+.proofStep .n{font-size:10px;letter-spacing:.1em;color:#8b9ba6}
+.proofStep .t{font-weight:600;margin:2px 0 4px}
+.proofStep .d{font-size:13px;color:var(--muted);line-height:1.75}
+.proofStep .f{font-family:Georgia,'Times New Roman',serif;font-size:13.5px;color:var(--primary);margin-top:3px}
+#proofDiagram{margin:10px 0;border:1px solid var(--line);border-radius:var(--r-md);background:#fffef9;overflow:auto;padding:6px}
+#proofDiagram svg{display:block;width:100%;height:auto}
+
+/* 题目 */
+.taskGrid{display:grid;gap:8px;margin-top:10px}
+.taskOpt{width:100%;justify-content:flex-start;text-align:left;min-height:40px}
+.taskOpt.correct{border-color:#9dc4a8;background:#eef6ef;color:#2f6b41}
+.taskOpt.wrong{border-color:#e0b3ab;background:#fbeeea;color:var(--error)}
+.answerBox{margin-top:10px}
+.answerBox textarea{width:100%;min-height:74px;border:1px solid #d2dfe8;border-radius:10px;padding:8px 10px;background:#fffef9;resize:vertical}
+.feedback{margin-top:8px;font-size:13px;line-height:1.7;padding:9px 11px;border-radius:var(--r-md);background:#eef6ef;color:#2f6b41}
+.feedback.bad{background:#fbeeea;color:var(--error)}
+
+/* 底部公式条 */
+#strip{
+  display:flex;align-items:center;gap:16px;padding:9px 16px;
+  border-top:1px solid var(--line);background:rgba(255,252,247,.9);font-size:13px}
+#strip b{font-weight:600}
+#strip p{color:var(--muted);font-size:12.5px}
+#stripEq{margin-left:auto;font-size:15px;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 红笔 */
+#inkbar{
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;
+  padding:6px 10px;border-radius:999px;background:rgba(255,252,247,.96);border:1px solid var(--line);box-shadow:var(--shadow)}
+#inkbar .inktitle{font-size:12px;color:var(--pen);font-weight:600}
+#inkbar select{width:auto;padding:4px 8px;font-size:12px}
+#inkbar button{min-height:30px;padding:3px 10px;font-size:12px;border-radius:8px}
+
+/* 弹层 */
+.modal{
+  position:absolute;inset:0;z-index:20;display:none;place-items:center;padding:24px;
+  background:rgba(36,48,71,.28);backdrop-filter:blur(3px)}
+.modal.on{display:grid}
+.modal .box{
+  max-width:620px;max-height:80vh;overflow:auto;background:var(--cream);border-radius:var(--r-lg);
+  padding:22px 24px;border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(36,48,71,.24)}
+.modal h3{margin-bottom:10px}
+.modal .closeX{position:absolute;top:10px;right:12px;width:32px;min-height:32px;padding:0}
+#toast{
+  position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:none;
+  padding:9px 16px;border-radius:999px;background:rgba(36,48,71,.92);color:#fff;font-size:13px}
+#toast.on{display:block}
+
+@media (max-width:900px){
+  #main{grid-template-columns:52px 1fr 52px}
+  :root{--rail:52px;--panel:min(88vw,320px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------------- 填空 / 数值解答题 ---------------- */
+.taskInputRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.taskInput{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fffef9;color:var(--ink,#2b3a52);min-width:130px;flex:1;max-width:260px}
+.taskInput:focus{outline:none;border-color:var(--accent,#355c8a);box-shadow:0 0 0 3px rgba(53,92,138,.12)}
+.taskInput.correct{border-color:#9dc4a8;background:#eef6ef;color:#2f6b41}
+.taskInput.wrong{border-color:#e0b3ab;background:#fbeeea;color:var(--error,#c6372d)}
+.taskInput:disabled{opacity:.9}
+.taskSubmit{font:inherit;font-size:13px;padding:9px 16px;min-height:38px;border-radius:var(--r-md);background:#12151a;color:#f6f7f9;border:0;cursor:pointer}
+.taskSubmit:hover{background:#1d232c}
+.taskSubmit:disabled{opacity:.45;cursor:not-allowed}
+.taskUnit{font-size:13px;color:var(--muted,#6d7f96)}
+.taskInputRow + .feedback{margin-top:8px}

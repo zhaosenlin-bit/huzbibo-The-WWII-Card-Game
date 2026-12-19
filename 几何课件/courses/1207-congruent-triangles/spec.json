@@ -1,0 +1,247 @@
+{
+  "course": {
+    "id": "afe-1207",
+    "code": "L8-03",
+    "title": "三角形全等的判定",
+    "subtitle": "五个成立的判据，和一个不成立的",
+    "version": "本地版 v1.0",
+    "fullTitle": "八年级数学｜L8-03 三角形全等的判定 · 本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "全等三角形",
+    "topics": [
+      "SSS",
+      "SAS",
+      "ASA",
+      "AAS",
+      "HL",
+      "SSA 反例"
+    ],
+    "note": "先选判据，再调角和边。绿色标记是这一判据用到的<b>已知条件</b>；点「揭示」把 △DEF 搬到 △ABC 上，看它能不能<b>完全重合</b>。",
+    "strip": {
+      "title": "全等 = 形状完全相同（可以叠合）",
+      "note": "对应边相等，对应角相等",
+      "eq": "△ABC ≌ △DEF"
+    },
+    "params": [
+      {
+        "id": "crit",
+        "label": "判定方式",
+        "type": "select",
+        "default": "SSS",
+        "options": [
+          {
+            "value": "SSS",
+            "label": "SSS　三边对应相等"
+          },
+          {
+            "value": "SAS",
+            "label": "SAS　两边及其夹角"
+          },
+          {
+            "value": "ASA",
+            "label": "ASA　两角及其夹边"
+          },
+          {
+            "value": "AAS",
+            "label": "AAS　两角及其中一角的对边"
+          },
+          {
+            "value": "HL",
+            "label": "HL　直角三角形的斜边和一条直角边"
+          },
+          {
+            "value": "SSA",
+            "label": "SSA　两边及其中一边的对角（反例）"
+          }
+        ]
+      },
+      {
+        "id": "angA",
+        "label": "△ABC 的角 A",
+        "type": "range",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "default": 55,
+        "unit": "°"
+      },
+      {
+        "id": "angB",
+        "label": "△ABC 的角 B",
+        "type": "range",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "default": 70,
+        "unit": "°"
+      },
+      {
+        "id": "sideC",
+        "label": "边 c = AB",
+        "type": "range",
+        "min": 3,
+        "max": 10,
+        "step": 0.1,
+        "default": 7.2,
+        "unit": "cm"
+      }
+    ],
+    "proofIntro": "从已知条件走到「△ABC ≌ △DEF」，每一步都要说得出依据。",
+    "tasks": [
+      {
+        "prompt": "已知 △ABC 与 △DEF 中，∠A=∠D，AB=DE，BC=EF。能否判定两三角形全等？",
+        "options": [
+          "能，用 SAS",
+          "能，用 ASA",
+          "不能，条件不够"
+        ],
+        "answer": 2,
+        "explain": "<b>不能。</b>关键看 BC 是不是 ∠A 的<b>夹边</b>——在 △ABC 里，∠A 夹的是 AB 和 AC，而 BC 是 ∠A 的<b>对边</b>。所以已知的是「两边（AB、BC）和其中一边的对角（∠A）」，这正是 <b>SSA</b>，<b>不能</b>判定全等。<br>⚠️ 这是最容易掉坑的一题：如果把 BC 换成 <b>AC</b>（AC 才是 ∠A 的夹边），条件就变成 SAS，能判定了。夹边还是对边，要先看清楚。"
+      },
+      {
+        "prompt": "已知 ∠B=∠E，∠C=∠F，AB=DE。能否判定全等？",
+        "options": [
+          "能，用 ASA",
+          "能，用 AAS",
+          "不能"
+        ],
+        "answer": 0,
+        "explain": "AB 与 DE 夹在 ∠B、∠E 和 ∠C、∠F 之间，是两角的<b>夹边</b>，所以是 ASA。若给的是 BC=DF（不是夹边），就变成 AAS。"
+      },
+      {
+        "prompt": "已知 ∠A=∠D，∠B=∠E，BC=EF。能否判定全等？",
+        "options": [
+          "能，用 ASA",
+          "能，用 AAS",
+          "不能"
+        ],
+        "answer": 1,
+        "explain": "AAS：∠A、∠B 和它们的<b>对边</b> BC、EF 对应相等。<br>对比上一题：上一题给的是 AB（∠A 与 ∠B 之间的<b>夹边</b>），所以判作 ASA；这一题给的是 BC（∠A 的<b>对边</b>），所以判作 AAS。切记「对边」与「夹边」的位置。"
+      },
+      {
+        "prompt": "已知两边和其中一个角（这个角不是两边的夹角），能否判定两三角形全等？",
+        "options": [
+          "能",
+          "不能",
+          "有时能"
+        ],
+        "answer": 2,
+        "explain": "这就是 SSA —— 条件<b>可能</b>够用，也可能不够：已知角对着<b>较短</b>的那条边时，会出现两个不同的三角形。所以 SSA 不能作为判定依据。"
+      },
+      {
+        "type": "input",
+        "prompt": "两个全等三角形的周长都是 24cm，其中一个三角形的两边长是 7cm 和 9cm，第三边长是多少？",
+        "placeholder": "填第三边长",
+        "unit": "cm",
+        "accept": 8,
+        "hint": "三边之和 = 周长。",
+        "explain": "<b>8 cm。</b>周长 = 三边之和，所以第三边 = 24 − 7 − 9 = <b>8</b>。<br>全等三角形<b>对应边相等</b>，所以两个三角形的周长也一样——这就是「周长相等」能帮我们识别全等的道理。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "从已知条件到 △ABC ≌ △DEF",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "given",
+          "label": "已知条件\n两条边 + 一个角",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "kind",
+          "label": "那个角\n是不是两边的夹角？",
+          "row": 1,
+          "col": 1,
+          "shape": "decision"
+        },
+        {
+          "id": "sas",
+          "label": "SAS\n两边及其夹角",
+          "row": 2,
+          "col": 0,
+          "kind": "focal"
+        },
+        {
+          "id": "ssa",
+          "label": "SSA\n两边及其中一边的对角",
+          "row": 2,
+          "col": 2,
+          "kind": "muted"
+        },
+        {
+          "id": "move",
+          "label": "把 △DEF 搬到 △ABC 上",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "check",
+          "label": "完全重合了吗？",
+          "row": 4,
+          "col": 1,
+          "shape": "decision"
+        },
+        {
+          "id": "yes",
+          "label": "△ABC ≌ △DEF\n对应边角都相等",
+          "row": 5,
+          "col": 0,
+          "kind": "backend"
+        },
+        {
+          "id": "no",
+          "label": "形状不一定相同\nSSA 还要再验",
+          "row": 5,
+          "col": 2,
+          "kind": "muted"
+        }
+      ],
+      "edges": [
+        [
+          "given",
+          "kind"
+        ],
+        [
+          "kind",
+          "sas",
+          "是夹角",
+          "primary"
+        ],
+        [
+          "kind",
+          "ssa",
+          "不是夹角"
+        ],
+        [
+          "sas",
+          "move"
+        ],
+        [
+          "ssa",
+          "no"
+        ],
+        [
+          "move",
+          "check"
+        ],
+        [
+          "check",
+          "yes",
+          "重合"
+        ],
+        [
+          "check",
+          "no",
+          "没重合"
+        ]
+      ]
+    }
+  }
+}

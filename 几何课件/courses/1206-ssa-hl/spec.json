@@ -1,0 +1,242 @@
+{
+  "course": {
+    "id": "afe-1206",
+    "code": "L8-04",
+    "title": "SSA 反例与直角三角形 HL 判定",
+    "subtitle": "同样两条边一个角，能画出两个三角形",
+    "fullTitle": "八年级数学｜L8-04 SSA 反例与直角三角形 HL 判定 · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "全等三角形",
+    "topics": [
+      "SSA 不是判定方法",
+      "HL 判定",
+      "直角三角形的全等"
+    ],
+    "note": "上滑杆选 <b>SSA</b> 或 <b>HL</b>。SSA 会画出所有可能的解——<b>两个解形状不一样</b>，这正是它不能判定全等的原因；HL 里两个直角三角形完全叠合。",
+    "strip": {
+      "title": "两角一边（ASA/AAS）与两边一角",
+      "note": "只有当这个角是两条边的夹角时（SAS），两边一角才够用",
+      "eq": "HL 是 SAS 在直角三角形上的特例"
+    },
+    "params": [
+      {
+        "id": "mode",
+        "label": "情形",
+        "type": "select",
+        "default": "SSA",
+        "options": [
+          {
+            "value": "SSA",
+            "label": "SSA　两边及其中一边的对角"
+          },
+          {
+            "value": "HL",
+            "label": "HL　直角三角形的斜边与一条直角边"
+          }
+        ]
+      },
+      {
+        "id": "angD",
+        "label": "已知角 θ（在 D）",
+        "type": "range",
+        "min": 15,
+        "max": 140,
+        "step": 1,
+        "default": 25,
+        "unit": "°"
+      },
+      {
+        "id": "d",
+        "label": "对边 d（θ 的对边）",
+        "type": "range",
+        "min": 2,
+        "max": 10,
+        "step": 0.1,
+        "default": 6,
+        "unit": "cm"
+      },
+      {
+        "id": "e",
+        "label": "邻边 e",
+        "type": "range",
+        "min": 2,
+        "max": 10,
+        "step": 0.1,
+        "default": 8,
+        "unit": "cm"
+      }
+    ],
+    "proofIntro": "SSA 的问题出在「解有几个」；HL 的问题出在「什么时候能用」。",
+    "tasks": [
+      {
+        "prompt": "已知 ∠D、它的对边 d 和邻边 e，能判定两个三角形全等吗？",
+        "options": [
+          "能",
+          "不能，SSA 不是判定方法",
+          "要看得出的解只有一个才行"
+        ],
+        "answer": 1,
+        "explain": "<b>不能。</b>SSA 只能给出<b>候选</b>，给不出判定。上面「解①/解②」用了完全相同的已知条件，形状却不同——所以不能凭 SSA 说两个三角形全等。<br>（第三个选项说得没错，但那是 SSA 恰好成立的情形，不是判定方法。）"
+      },
+      {
+        "prompt": "两个直角三角形，斜边相等、一条直角边相等。它们全等吗？依据是什么？",
+        "options": [
+          "全等，HL",
+          "全等，SSS",
+          "不一定全等"
+        ],
+        "answer": 0,
+        "explain": "全等，依据 <b>HL</b>：斜边相等 + 一条直角边相等 + 两个直角。<br>把斜边和直角边看作 SAS 里的「两边」，夹在中间的是直角——<b>HL 就是 SAS 的特例</b>。注意 HL 只能用在直角三角形上。"
+      },
+      {
+        "prompt": "SSA 有时也能判定（比如已知角对着较长的边），那为什么课本上不把它算作判定方法？",
+        "options": [
+          "因为课本漏了",
+          "因为判定方法必须<b>永远</b>成立，不能看情况",
+          "因为 SSA 计算太麻烦"
+        ],
+        "answer": 1,
+        "explain": "判定方法必须<b>永远</b>成立。SSA 只是「有时候够用」，而证明题里不能赌它这次够用——所以必须排除。这也是为什么课本只认 SSS、SAS、ASA、AAS、HL 这五个。"
+      },
+      {
+        "prompt": "HL 判定与 SAS 判定是什么关系？",
+        "options": [
+          "HL 是 SAS 在直角三角形中的特例",
+          "两者完全无关",
+          "HL 比 SAS 更严格",
+          "SAS 是 HL 的特例"
+        ],
+        "answer": 0,
+        "explain": "<b>HL 是 SAS 在直角三角形中的特例。</b>两个直角三角形里，「斜边 + 一条直角边 + 两个直角」正好凑成 SAS 的<b>两边及其夹角</b>——夹角就是那个直角。<br>所以 HL 的条件能<b>永远</b>成立（只要是直角三角形），这正是它能当判定方法的原因。<br>⚠️ 对比一下：SSA 的角是<b>非夹角</b>，所以凑不成 SAS，才被排除。"
+      },
+      {
+        "type": "input",
+        "prompt": "直角三角形的斜边长 13，一条直角边长 5，另一条直角边长是多少？",
+        "placeholder": "填直角边长",
+        "accept": 12,
+        "hint": "直角三角形里斜边最长，用勾股定理。",
+        "explain": "<b>12。</b>斜边是最长边，用勾股定理：直角边 = √(13² − 5²) = √(169 − 25) = √144 = <b>12</b>。<br>5、12、13 是最常用的勾股数组。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "为什么 SSA 判不了",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "given",
+          "label": "已知 ∠D、d、e",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "sinE",
+          "label": "sinE = e·sinθ / d",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "range",
+          "label": "这个值在 −1 到 1 之间吗？",
+          "row": 2,
+          "col": 1,
+          "shape": "decision"
+        },
+        {
+          "id": "none",
+          "label": "大于 1\n一个三角形也做不出",
+          "row": 3,
+          "col": 0,
+          "kind": "muted"
+        },
+        {
+          "id": "one",
+          "label": "等于 1\n只有一个解",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "two",
+          "label": "小于 1\nE 有两个取值",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "s1",
+          "label": "解①",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "s2",
+          "label": "解②　形状不同",
+          "row": 4,
+          "col": 2,
+          "kind": "muted"
+        },
+        {
+          "id": "no",
+          "label": "SSA 不是判定方法",
+          "row": 5,
+          "col": 1,
+          "kind": "focal"
+        }
+      ],
+      "edges": [
+        [
+          "given",
+          "sinE"
+        ],
+        [
+          "sinE",
+          "range"
+        ],
+        [
+          "range",
+          "none",
+          "大于 1"
+        ],
+        [
+          "range",
+          "two",
+          "小于 1"
+        ],
+        [
+          "range",
+          "one",
+          "等于 1"
+        ],
+        [
+          "two",
+          "s1"
+        ],
+        [
+          "two",
+          "s2"
+        ],
+        [
+          "s1",
+          "no"
+        ],
+        [
+          "s2",
+          "no"
+        ],
+        [
+          "none",
+          "no"
+        ],
+        [
+          "one",
+          "no"
+        ]
+      ]
+    }
+  }
+}

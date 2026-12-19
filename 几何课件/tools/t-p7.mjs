@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ headless: true, args: ['--use-angle=default'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+p.on('pageerror', e => errs.push(e.message + ' || ' + (e.stack||'').split('\n')[1]));
+await p.goto('file:///D:/my_know/游戏/逆反项目/几何课件/dist/afe-1207.html', { waitUntil: 'load' });
+await p.waitForTimeout(1800);
+console.log('错误:', errs.length ? errs : '无');
+console.log('推理步:', await p.evaluate(() => document.querySelectorAll('#proofLines .proofStep').length));
+console.log('scene.getProof 存在:', await p.evaluate(() => !!(window.__scene && window.__scene.getProof)));
+console.log('getProof 返回长度:', await p.evaluate(() => { try { return window.__scene.getProof().length } catch(e) { return '抛错: ' + e.message } }));
+console.log('st.tri1:', await p.evaluate(() => window.__scene && window.__scene.debugState ? JSON.stringify(window.__scene.debugState()) : 'no debugState'));
+await b.close();

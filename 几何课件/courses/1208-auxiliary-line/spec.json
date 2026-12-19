@@ -1,0 +1,237 @@
+{
+  "course": {
+    "id": "afe-1208",
+    "code": "L8-05",
+    "title": "全等三角形的辅助线与证明",
+    "subtitle": "缺什么，就添什么",
+    "fullTitle": "八年级数学｜L8-05 全等三角形的辅助线与证明 · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "全等三角形",
+    "topics": [
+      "中线法",
+      "角平分线法",
+      "垂直平分线法",
+      "倍长中线",
+      "辅助线的选择"
+    ],
+    "note": "已知 AB = AC,但这对已知对不上任何一对全等三角形。<b>添一条辅助线</b>就能凭空造出一对来——四种经典做法都在下面,选一种看它造出了哪一对。紫色和铜色就是造出来的那一对。",
+    "strip": {
+      "title": "添辅助线的思路：把「已知」配成一对",
+      "note": "缺两边一边 → 补；缺两角一边 → 补；实在缺 → 作垂线、作中点、作角平分线",
+      "eq": "△ABD ≌ △ACD"
+    },
+    "params": [
+      {
+        "id": "aux",
+        "label": "添线方式",
+        "type": "select",
+        "default": "median",
+        "options": [
+          {
+            "value": "median",
+            "label": "中线法　取 BC 的中点 D"
+          },
+          {
+            "value": "bisector",
+            "label": "角平分线法　作 ∠A 的平分线 AD"
+          },
+          {
+            "value": "perp",
+            "label": "垂直平分线法　作 AB 的垂直平分线 DE"
+          },
+          {
+            "value": "perp2",
+            "label": "垂线法　过 BC 中点作垂线交 AB 于 E"
+          }
+        ]
+      },
+      {
+        "id": "angA",
+        "label": "顶角 ∠A",
+        "type": "range",
+        "min": 20,
+        "max": 130,
+        "step": 1,
+        "default": 40,
+        "unit": "°"
+      },
+      {
+        "id": "side",
+        "label": "腰 AB = AC",
+        "type": "range",
+        "min": 3,
+        "max": 9,
+        "step": 0.1,
+        "default": 6,
+        "unit": "cm"
+      }
+    ],
+    "proofIntro": "添辅助线不是随便画的——每一条都是为了凑齐某条判定方法的条件。",
+    "tasks": [
+      {
+        "prompt": "已知 AB = AC，D 是 BC 的中点，要证 △ABD ≌ △ACD。用的是哪条判定？",
+        "options": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "HL"
+        ],
+        "answer": 0,
+        "explain": "<b>SSS</b>：AB = AC（已知）、BD = DC（D 是中点）、AD = AD（公共边），三边对应相等，得 △ABD ≌ △ACD。<br>⚠️ 这一题<b>不能</b>用 SAS：SAS 需要 ∠ADB = ∠ADC，而这正是「等腰三角形三线合一」要证的结论——拿它当已知，就<b>循环论证</b>了。"
+      },
+      {
+        "prompt": "已知 AB = AC，AD 平分 ∠A，要证 BD = DC。应该先证哪一对三角形全等？",
+        "options": [
+          "△ABD ≌ △ACD",
+          "△ABC ≌ △ACB",
+          "不用证全等"
+        ],
+        "answer": 0,
+        "explain": "先证 <b>△ABD ≌ △ACD</b>（SAS：AB = AC、∠BAD = ∠DAC、AD = AD），<br>全等的两个三角形对应边相等，于是 <b>BD = DC</b>。这是「角平分线上的点到两边距离相等」那条性质的证明套路。"
+      },
+      {
+        "prompt": "已知 AB = AC，要证「等边对等角」。已知只有一个等式 AB = AC，<b>怎么补</b>？",
+        "options": [
+          "添一条中线，取 BC 的中点 D，连 AD",
+          "添角平分线 AD",
+          "两条都行"
+        ],
+        "answer": 2,
+        "explain": "<b>两条都行</b>——这正是添辅助线的门道：同一条已知，能配出不同的全等对。<br>① <b>中线法</b>：D 是 BC 中点，△ABD ≌ △ACD（<b>SSS</b>：AB = AC、BD = DC、AD = AD）。<br>② <b>角平分线法</b>：AD 平分 ∠A，△ABD ≌ △ACD（<b>SAS</b>：AB = AC、∠BAD = ∠DAC、AD = AD）。<br>造出的是同一对三角形，只是用的条件不同。<br>⚠️ 中线法不能写成 SAS（要用的 ∠ADB = ∠ADC 正是待证结论）。"
+      },
+      {
+        "prompt": "要证「等腰三角形底边上的中线也是底边上的高」，添哪条辅助线最省事？",
+        "options": [
+          "过顶角作平分线",
+          "随便连一条线",
+          "作 AB 的中垂线",
+          "不用添线，直接证"
+        ],
+        "answer": 0,
+        "explain": "<b>过顶角作平分线。</b>作 AD 平分 ∠A 后，由 △ABD ≌ △ACD（SAS：AB = AC、∠BAD = ∠DAC、AD = AD）既得 <b>BD = DC</b>，又得 ∠ADB = ∠ADC。<br>这两个角是<b>平角</b>被 AD 分出来的，又相等，所以都等于 <b>90°</b>——于是 AD ⊥ BC，AD 就是底边上的高。<br>这就是「三线合一」的证明思路：<b>一条全等，三条线一起得</b>。"
+      },
+      {
+        "type": "input",
+        "prompt": "等腰三角形 ABC 中 AB = AC，AD 平分 ∠A。已知 BC = 12cm，D 是 BC 的中点，BD 长是多少？",
+        "placeholder": "填 BD",
+        "unit": "cm",
+        "accept": 6,
+        "hint": "D 是中点。",
+        "explain": "<b>6 cm。</b>D 是 BC 的中点，所以 BD = DC = BC ÷ 2 = 12 ÷ 2 = <b>6</b>。<br>顺带一提：由 △ABD ≌ △ACD 还能得到 ∠ADB = 90°，所以 AD 就是底边上的高——<b>三线合一</b>。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "辅助线怎么想出来",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "known",
+          "label": "已知条件摆出来",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "match",
+          "label": "能不能直接配上\n一对全等三角形？",
+          "row": 1,
+          "col": 1,
+          "shape": "decision"
+        },
+        {
+          "id": "direct",
+          "label": "能\n直接证",
+          "row": 2,
+          "col": 0,
+          "kind": "focal"
+        },
+        {
+          "id": "lack",
+          "label": "不能\n缺条件",
+          "row": 2,
+          "col": 2,
+          "kind": "muted"
+        },
+        {
+          "id": "which",
+          "label": "缺的是哪一类？",
+          "row": 3,
+          "col": 2,
+          "shape": "decision"
+        },
+        {
+          "id": "side",
+          "label": "缺边\n→ 取中点 / 作中线 / 延长",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "angle",
+          "label": "缺角\n→ 作角平分线 / 作垂线",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "new",
+          "label": "添线后多出一对三角形",
+          "row": 5,
+          "col": 1
+        },
+        {
+          "id": "why",
+          "label": "对照判定方法逐条写出依据",
+          "row": 6,
+          "col": 1,
+          "kind": "focal"
+        }
+      ],
+      "edges": [
+        [
+          "known",
+          "match"
+        ],
+        [
+          "match",
+          "direct",
+          "能",
+          "primary"
+        ],
+        [
+          "match",
+          "lack",
+          "不能"
+        ],
+        [
+          "lack",
+          "which"
+        ],
+        [
+          "which",
+          "side"
+        ],
+        [
+          "which",
+          "angle"
+        ],
+        [
+          "side",
+          "new"
+        ],
+        [
+          "angle",
+          "new"
+        ],
+        [
+          "new",
+          "why"
+        ]
+      ]
+    }
+  }
+}

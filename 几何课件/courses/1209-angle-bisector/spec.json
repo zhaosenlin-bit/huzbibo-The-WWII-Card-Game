@@ -1,0 +1,208 @@
+{
+  "course": {
+    "id": "afe-1209",
+    "code": "L8-06",
+    "title": "角平分线的性质",
+    "subtitle": "到两边距离相等的点，都在这条线上",
+    "fullTitle": "八年级数学｜L8-06 角平分线的性质 · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "角的平分线",
+    "topics": [
+      "角平分线的性质",
+      "角平分线的判定",
+      "到角两边距离相等"
+    ],
+    "note": "P 在角平分线上时，从 P 向两边作垂线 PE、PF，两段<b>相等</b>。把「偏离」拖离 0，P 离开角平分线，两段立刻不等——这就是<b>判定</b>：到两边距离相等的点，一定在角平分线上。",
+    "strip": {
+      "title": "角平分线上的点，到两边距离相等",
+      "note": "反过来也成立：到两边距离相等的点在这条角平分线上",
+      "eq": "PE = PF"
+    },
+    "params": [
+      {
+        "id": "angA",
+        "label": "角 ∠A",
+        "type": "range",
+        "min": 20,
+        "max": 140,
+        "step": 1,
+        "default": 60,
+        "unit": "°"
+      },
+      {
+        "id": "t",
+        "label": "P 离顶点的距离",
+        "type": "range",
+        "min": 0.5,
+        "max": 6,
+        "step": 0.1,
+        "default": 3.5,
+        "unit": "cm"
+      },
+      {
+        "id": "off",
+        "label": "P 偏离角平分线",
+        "type": "range",
+        "min": -3,
+        "max": 3,
+        "step": 0.1,
+        "default": 0,
+        "unit": "cm"
+      }
+    ],
+    "proofIntro": "性质和判定是同一件事的两面：一个从角平分线推出距离相等，一个从距离相等推出在角平分线上。",
+    "tasks": [
+      {
+        "prompt": "已知 OP 平分 ∠AOB，点 P 在 OP 上，PE⊥OA 于 E，PF⊥OB 于 F。PE 与 PF 有什么关系？",
+        "options": [
+          "PE = PF",
+          "PE > PF",
+          "无法确定"
+        ],
+        "answer": 0,
+        "explain": "<b>PE = PF</b>。证法：在 △OPE 和 △OPF 中，∠OEP = ∠OFP = 90°，∠EOP = ∠POF（OP 平分 ∠AOB，E 在 OA 上、F 在 OB 上），OP = OP（公共斜边），由 <b>HL</b>（或 AAS）得 △OPE ≌ △OPF，全等三角形对应边相等，所以 PE = PF。<br>⚠️ 两个易错点：① 相等的是<b>顶点 O 处</b>的 ∠EOP 与 ∠POF，不是 P 处的 ∠OPE 与 ∠OPF；② 这两个角也<b>不是对顶角</b>，它们是 OP 把 ∠AOB 平分后得到的两半。"
+      },
+      {
+        "prompt": "反过来：P 到 ∠AOB 两边的距离相等。P 在哪里？",
+        "options": [
+          "在角平分线上",
+          "在任意位置都行",
+          "在边的中点上"
+        ],
+        "answer": 0,
+        "explain": "<b>在角平分线上</b>。把上一题的证明<b>倒过来</b>用：由 PE = PF（已知）、OP = OP（公共斜边）、∠OEP = ∠OFP = 90°，由 HL 得 △OPE ≌ △OPF；全等的对应角相等，所以 <b>∠EOP = ∠POF</b>，即 OP 平分 ∠AOB——P 在角平分线上。"
+      },
+      {
+        "prompt": "为什么教材要把「性质」和「判定」分成两条？",
+        "options": [
+          "没有区别，只是习惯",
+          "方向不同：性质是「在角平分线上 ⇒ 距离相等」，判定是「距离相等 ⇒ 在角平分线上」",
+          "判定更难"
+        ],
+        "answer": 1,
+        "explain": "方向不同，不能混用。<b>性质</b>：在角平分线上 ⇒ 到两边距离相等。<b>判定</b>：到两边距离相等 ⇒ 在角平分线上。做题时要看清已知往哪个方向推。"
+      },
+      {
+        "prompt": "点 P 在 ∠AOB 的内部，但<b>不在</b>角平分线上。它到 OA、OB 的距离还可能相等吗？",
+        "options": [
+          "不可能，到两边距离相等的点必在角平分线上",
+          "可能，在角的内部就行",
+          "可能，在角平分线的延长线上就行",
+          "要看角的大小"
+        ],
+        "answer": 0,
+        "explain": "<b>不可能。</b>这正是角平分线的<b>判定</b>：到角两边距离相等的点，一定在角平分线上。<br>离角平分线越远，两个距离差就越大；只有回到角平分线上，两段距离才相等。<br>本课舞台里把「偏离」拖离 0，两段距离立刻不相等——那就是要找的反例。"
+      },
+      {
+        "type": "input",
+        "prompt": "∠AOB = 60°，OP 平分 ∠AOB。那么 ∠AOP 等于多少度？",
+        "placeholder": "填角度",
+        "unit": "°",
+        "accept": 30,
+        "hint": "角平分线把角分成两个相等的角。",
+        "explain": "<b>30°。</b>角平分线把 ∠AOB 分成两个<b>相等</b>的角：∠AOP = ∠POB = 60° ÷ 2 = <b>30°</b>。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "角平分线的性质怎么证",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "given",
+          "label": "OP 平分 ∠AOB，P 在 OP 上",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "perp",
+          "label": "作 PE ⊥ OA，PF ⊥ OB",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "tri",
+          "label": "△OPE 与 △OPF",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "common",
+          "label": "公共边 OP",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "right",
+          "label": "两个直角",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "vert",
+          "label": "对顶角相等",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "cong",
+          "label": "△OPE ≌ △OPF（AAS）",
+          "row": 4,
+          "col": 1,
+          "kind": "focal"
+        },
+        {
+          "id": "res",
+          "label": "PE = PF",
+          "row": 5,
+          "col": 1,
+          "kind": "backend"
+        }
+      ],
+      "edges": [
+        [
+          "given",
+          "perp"
+        ],
+        [
+          "perp",
+          "tri"
+        ],
+        [
+          "tri",
+          "common"
+        ],
+        [
+          "tri",
+          "right"
+        ],
+        [
+          "tri",
+          "vert"
+        ],
+        [
+          "common",
+          "cong"
+        ],
+        [
+          "right",
+          "cong"
+        ],
+        [
+          "vert",
+          "cong"
+        ],
+        [
+          "cong",
+          "res"
+        ]
+      ]
+    }
+  }
+}

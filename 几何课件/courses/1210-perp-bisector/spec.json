@@ -1,0 +1,208 @@
+{
+  "course": {
+    "id": "afe-1210",
+    "code": "L8-07",
+    "title": "垂直平分线与等距点集",
+    "subtitle": "到两端等距的点，排成一条直线",
+    "fullTitle": "八年级数学｜L8-07 垂直平分线与等距点集 · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级上册",
+    "chapter": "垂直平分线",
+    "topics": [
+      "垂直平分线的性质",
+      "垂直平分线的判定",
+      "线段垂直平分线的作法"
+    ],
+    "note": "P 在垂直平分线上时 PA = PB。横向把 P 拖离中线，两段立刻不等——<b>到线段两端等距的所有点，连起来正好是这条垂直平分线</b>。",
+    "strip": {
+      "title": "垂直平分线上的点，与两端点等距",
+      "note": "反过来：到两端点等距的点都在这条线上",
+      "eq": "PA = PB"
+    },
+    "params": [
+      {
+        "id": "len",
+        "label": "线段 AB 长",
+        "type": "range",
+        "min": 2,
+        "max": 10,
+        "step": 0.1,
+        "default": 6,
+        "unit": "cm"
+      },
+      {
+        "id": "px",
+        "label": "P 的横向位置",
+        "type": "range",
+        "min": -5,
+        "max": 5,
+        "step": 0.1,
+        "default": 0,
+        "unit": "cm"
+      },
+      {
+        "id": "py",
+        "label": "P 的高度",
+        "type": "range",
+        "min": -4,
+        "max": 4,
+        "step": 0.1,
+        "default": 2.4,
+        "unit": "cm"
+      }
+    ],
+    "proofIntro": "性质与判定同时也是「等距点集」这句话的两个方向。",
+    "tasks": [
+      {
+        "prompt": "AB 的垂直平分线经过点 P。PA 与 PB 有什么关系？",
+        "options": [
+          "PA = PB",
+          "PA > PB",
+          "无法确定"
+        ],
+        "answer": 0,
+        "explain": "<b>PA = PB</b>。设 AB 的垂直平分线交 AB 于 C。因为<b>垂直平分线过中点</b>，所以 AC = CB；又 PC ⊥ AB，所以 ∠PCA = ∠PCB = 90°；再加上 PC = PC（公共边），由 <b>SAS</b> 得 △PCA ≌ △PCB，由全等得 PA = PB。"
+      },
+      {
+        "prompt": "线段 AB 的垂直平分线与 AB 交于点 C。下列一定正确的是？",
+        "options": [
+          "CA = CB",
+          "CA = AB",
+          "∠ACB 是锐角",
+          "AC 与 BC 长度不等"
+        ],
+        "answer": 0,
+        "explain": "<b>CA = CB。</b>垂直平分线<b>过 AB 的中点</b>，所以 C 就是中点，CA = CB = AB ÷ 2。<br>⚠️ 两个常错点：① 垂直平分线与 AB <b>垂直</b>，所以 ∠ACB = <b>90°</b>（是直角，不是锐角）；② CA 只是 AB 的一半，不等于 AB。"
+      },
+      {
+        "prompt": "「到线段 AB 两端距离相等的点」组成的图形是什么？",
+        "options": [
+          "一个圆",
+          "AB 的垂直平分线",
+          "AB 本身"
+        ],
+        "answer": 1,
+        "explain": "是 <b>AB 的垂直平分线</b>。这些点既在垂直平分线上，又构成一条直线——这正是「垂直平分线是到两端等距的点集」这句话的含义。"
+      },
+      {
+        "prompt": "要用尺规作线段 AB 的垂直平分线，下列做法正确的是？",
+        "options": [
+          "以 A 为圆心画弧，以 B 为圆心画弧，两弧交点连起来",
+          "作 AB 的角平分线",
+          "取 AB 的中点连一下就行"
+        ],
+        "answer": 0,
+        "explain": "正确是第一个：分别以 A、B 为圆心、<b>大于 AB/2 的同样半径</b>画弧，两弧的交点有两个，连起来就是垂直平分线。<br>第二个是角平分线的作法（作的是某个角的平分线）；第三个「取中点」需要先有工具能取中点，逻辑上循环了。"
+      },
+      {
+        "type": "input",
+        "prompt": "线段 AB 长 10cm，它的垂直平分线与 AB 交于点 C。AC 长是多少？",
+        "placeholder": "填 AC",
+        "unit": "cm",
+        "accept": 5,
+        "hint": "垂直平分线过线段的中点。",
+        "explain": "<b>5 cm。</b>垂直平分线<b>经过线段的中点</b>，所以 C 就是 AB 的中点，AC = CB = AB ÷ 2 = <b>5</b>。<br>这一步是「垂直平分线上的点与两端等距」这条性质的根据。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "垂直平分线的性质怎么证",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "given",
+          "label": "P 在 AB 的垂直平分线上",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "c",
+          "label": "垂足 C",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "tri",
+          "label": "△PCA 与 △PCB",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "common",
+          "label": "公共边 CD",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "right",
+          "label": "∠CDA = ∠CDB = 90°",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "vert",
+          "label": "∠PCA = ∠PCB",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "cong",
+          "label": "△PCA ≌ △PCB",
+          "row": 4,
+          "col": 1,
+          "kind": "focal"
+        },
+        {
+          "id": "res",
+          "label": "PA = PB",
+          "row": 5,
+          "col": 1,
+          "kind": "backend"
+        }
+      ],
+      "edges": [
+        [
+          "given",
+          "c"
+        ],
+        [
+          "c",
+          "tri"
+        ],
+        [
+          "tri",
+          "common"
+        ],
+        [
+          "tri",
+          "right"
+        ],
+        [
+          "tri",
+          "vert"
+        ],
+        [
+          "common",
+          "cong"
+        ],
+        [
+          "right",
+          "cong"
+        ],
+        [
+          "vert",
+          "cong"
+        ],
+        [
+          "cong",
+          "res"
+        ]
+      ]
+    }
+  }
+}

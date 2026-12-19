@@ -1,0 +1,223 @@
+{
+  "course": {
+    "id": "afe-1221",
+    "code": "L8-10",
+    "title": "三角形中位线与中点四边形",
+    "subtitle": "两中点的连线，是第三边的一半",
+    "fullTitle": "八年级数学｜L8-10 三角形中位线与中点四边形 · 本地版 v1.0",
+    "version": "本地版 v1.0",
+    "domain": "八年级下册",
+    "chapter": "平行四边形",
+    "topics": [
+      "三角形中位线定理",
+      "中位线定理的逆",
+      "中点四边形"
+    ],
+    "note": "D 在 AB 上、E 在 AC 上，连成 DE。两只滑杆都拖到 <b>0.5</b> 时，D、E 就是中点，DE 变成中位线——<b>平行于 BC，长度正好是 BC 的一半</b>。",
+    "strip": {
+      "title": "中位线：平行于第三边，等于它的一半",
+      "note": "反过来也成立：平行且等于一半的线段，两端一定是中点",
+      "eq": "DE ∥ BC，DE = ½ BC"
+    },
+    "params": [
+      {
+        "id": "mode",
+        "label": "模型",
+        "type": "select",
+        "default": "mid",
+        "options": [
+          {
+            "value": "mid",
+            "label": "三角形中位线"
+          },
+          {
+            "value": "quad",
+            "label": "中点四边形"
+          }
+        ]
+      },
+      {
+        "id": "angA",
+        "label": "△ABC 的角 A",
+        "type": "range",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "default": 55,
+        "unit": "°"
+      },
+      {
+        "id": "angB",
+        "label": "△ABC 的角 B",
+        "type": "range",
+        "min": 20,
+        "max": 120,
+        "step": 1,
+        "default": 70,
+        "unit": "°"
+      },
+      {
+        "id": "sideC",
+        "label": "边 c = AB",
+        "type": "range",
+        "min": 3,
+        "max": 10,
+        "step": 0.1,
+        "default": 7,
+        "unit": "cm"
+      },
+      {
+        "id": "t1",
+        "label": "D 在 AB 上的位置",
+        "type": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "default": 0.5
+      },
+      {
+        "id": "t2",
+        "label": "E 在 AC 上的位置",
+        "type": "range",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "default": 0.5
+      }
+    ],
+    "proofIntro": "中位线定理可以看成「平行线分线段成比例」在比例是 ½ 时的特例。",
+    "tasks": [
+      {
+        "prompt": "△ABC 中 D、E 分别是 AB、AC 的中点。DE 与 BC 有什么关系？",
+        "options": [
+          "DE ∥ BC 且 DE = BC ÷ 2",
+          "DE = BC",
+          "DE ⊥ BC"
+        ],
+        "answer": 0,
+        "explain": "<b>DE ∥ BC 且 DE = ½ BC</b>。这就是三角形中位线定理，也是后面「四边形三边中点连线」那类题的基础。"
+      },
+      {
+        "prompt": "反过来：DE ∥ BC 且 DE = ½ BC。D、E 一定是 AB、AC 的中点吗？",
+        "options": [
+          "是",
+          "不一定",
+          "只有 DE = BC 时才是"
+        ],
+        "answer": 0,
+        "explain": "<b>是</b>。由「平行线分线段成比例」得 AD/AB = AE/AC = DE/BC = ½，所以 AD = ½ AB、AE = ½ AC，D、E 就是中点。<br>逆定理成立，说明中位线是<b>被唯一确定</b>的那条线段。"
+      },
+      {
+        "prompt": "四边形 ABCD 的四边形 EFGH，E、F、G、H 分别是 AB、BC、CD、DA 的中点。这个四边形 EFGH 的形状是什么？",
+        "options": [
+          "矩形",
+          "菱形",
+          "平行四边形但不一定是矩形"
+        ],
+        "answer": 2,
+        "explain": "<b>平行四边形，但不一定是矩形</b>。中点四边形的两组对边分别平行且相等，所以是平行四边形；只有当原四边形的<b>两条对角线相等</b>时，它才是矩形（特例：原四边形是矩形时，中点四边形是菱形）。"
+      },
+      {
+        "prompt": "证明三角形中位线定理时，最常用的添辅助线方法是？",
+        "options": [
+          "过 D 作 DF ∥ BC，交 AC 于 F",
+          "作 DE 的垂直平分线",
+          "把三角形剪开拼成矩形",
+          "作 AB 的中线"
+        ],
+        "answer": 0,
+        "explain": "<b>过 D 作 DF ∥ BC，交 AC 于 F。</b>于是 △ADF ∽ △ABC，相似比 = AD/AB = ½，所以 DF = ½BC、AF = ½AC = AE——<b>F 与 E 重合</b>，DF 就是 DE。<br>本课的舞台里点「揭示」就能看到这条辅助线，以及 F 什么时候和 E 重合。"
+      },
+      {
+        "type": "input",
+        "prompt": "△ABC 中 BC = 10，D、E 分别是 AB、AC 的中点。DE 长是多少？",
+        "placeholder": "填 DE 的长",
+        "accept": 5,
+        "hint": "中位线等于第三边的一半。",
+        "explain": "<b>5。</b>中位线定理：三角形两边中点的连线平行于第三边，且<b>等于第三边的一半</b>。<br>所以 DE = BC ÷ 2 = 10 ÷ 2 = <b>5</b>。<br>本课的舞台里拖「D、E 在 AB、AC 上的位置」，把两个点都拖到中点，就看到 DE 稳定在 5。"
+      }
+    ]
+  },
+  "diagram": {
+    "seecode": {
+      "type": "flowchart",
+      "eyebrow": "推理链",
+      "title": "中位线定理怎么证",
+      "lang": "zh-CN",
+      "motion": "trace",
+      "nodes": [
+        {
+          "id": "given",
+          "label": "D、E 是 AB、AC 的中点",
+          "row": 0,
+          "col": 1,
+          "shape": "terminal"
+        },
+        {
+          "id": "draw",
+          "label": "过 D 作 DF ∥ BC，交 AC 于 F",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "ratio",
+          "label": "平行线分线段成比例",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "half",
+          "label": "AD/AB = ½，所以 AF/AC = ½",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "mid",
+          "label": "AF = FC，F 是中点",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "same",
+          "label": "D、E 都是中点，DF 就是中位线",
+          "row": 5,
+          "col": 1,
+          "kind": "focal"
+        },
+        {
+          "id": "res",
+          "label": "DE ∥ BC，DE = ½ BC",
+          "row": 6,
+          "col": 1,
+          "kind": "backend"
+        }
+      ],
+      "edges": [
+        [
+          "given",
+          "draw"
+        ],
+        [
+          "draw",
+          "ratio"
+        ],
+        [
+          "ratio",
+          "half"
+        ],
+        [
+          "half",
+          "mid"
+        ],
+        [
+          "mid",
+          "same"
+        ],
+        [
+          "same",
+          "res"
+        ]
+      ]
+    }
+  }
+}
